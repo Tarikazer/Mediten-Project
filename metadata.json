@@ -1,0 +1,6 @@
+{
+  "name": "Mediten SAV",
+  "description": "Gestion des rapports d'intervention S.A.V et plannings de maintenance préventive pour Mediten",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

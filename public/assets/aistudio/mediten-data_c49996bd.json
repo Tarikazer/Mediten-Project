@@ -1,0 +1,1582 @@
+{
+ "format": "mediten-bons",
+ "version": 1,
+ "exportDate": "2026-12-17",
+ "counter": {
+  "last": 293
+ },
+ "bons": [
+  {
+   "id": "0000239",
+   "adresse": "Nador",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-09-10",
+   "designation": "Spectrophotometrie",
+   "fin": "2026-09-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "4528",
+   "kind": "PREVENTIF",
+   "marche": "23/2025",
+   "marque": "LINEAR",
+   "modele": "Temis",
+   "organisme": "CHP ZAIO",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "491903044ET",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000240",
+   "adresse": "Nador",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-09-10",
+   "designation": "Coagulometre",
+   "fin": "2026-09-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "4530",
+   "kind": "PREVENTIF",
+   "marche": "23/2025",
+   "marque": "LINEAR",
+   "modele": "Ares",
+   "organisme": "CHP ZAIO",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "4822010051EA",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000241",
+   "adresse": "Nador",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-09-10",
+   "designation": "Automate d'hematologie",
+   "fin": "2026-09-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "357",
+   "kind": "PREVENTIF",
+   "marche": "25/2025",
+   "marque": "ERBA",
+   "modele": "ELITE 3",
+   "organisme": "CHP Mohamed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "961923",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000242",
+   "adresse": "Nador",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-09-10",
+   "designation": "Automate de Spectrophotmetre",
+   "fin": "2026-09-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "356",
+   "kind": "PREVENTIF",
+   "marche": "25/2025",
+   "marque": "Erba",
+   "modele": "Erba Lyte Plus",
+   "organisme": "CHP Mohamed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "111191",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000244",
+   "adresse": "Nador",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-09-10",
+   "designation": "Automate d'hematologie",
+   "fin": "2026-09-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "3953",
+   "kind": "PREVENTIF",
+   "marche": "27/2025",
+   "marque": "HORIBA",
+   "modele": "PENTRA XLR",
+   "organisme": "HOPITAL HASSANI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "708XLR7970",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000260",
+   "adresse": "DRIOUCH",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-11-25",
+   "designation": "ANALYSEUR DE BIOCHIMIE ET DE TURBIDIMÉTRIE A 15",
+   "fin": "",
+   "flags": [
+    "SC",
+    "TE"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "1418",
+   "kind": "DECHARGE",
+   "marche": "04/2026/DMSPSD",
+   "marque": "BIOSYSTEMS",
+   "modele": "A15",
+   "organisme": "CHP DRIOUCH",
+   "panne": "Automate En Panne",
+   "pieces": [],
+   "resolution": "Decharge de l'Automate\n+Unite Centrale\n+Une seule Rack Reactif\n+Une seule Rack Echantillon\nSans Lampe",
+   "responsable": "",
+   "serie": "831054657",
+   "service": "LABORATOIRE",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000261",
+   "adresse": "Beni Mellal",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-11-11",
+   "designation": "Table de Macroscopie",
+   "fin": "2026-11-11",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "7613",
+   "kind": "PREVENTIF",
+   "marche": "10/2025",
+   "marque": "BIO OPTICA",
+   "modele": "",
+   "organisme": "CHR Beni Mellal",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "501620152",
+   "service": "Anatomie Pathologique",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000262",
+   "adresse": "Beni Mellal",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-11-10",
+   "designation": "Hotte a Filtration Moleculaire",
+   "fin": "2026-11-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "6752",
+   "kind": "PREVENTIF",
+   "marche": "10/2025",
+   "marque": "CHEMFAST",
+   "modele": "",
+   "organisme": "CHR Beni Mellal",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "409",
+   "service": "Anatomie Pathologique",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000263",
+   "adresse": "Beni Mellal",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-11-10",
+   "designation": "Appareil de Coloration",
+   "fin": "2026-11-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "6751",
+   "kind": "PREVENTIF",
+   "marche": "10/2025",
+   "marque": "LEICA",
+   "modele": "",
+   "organisme": "CHR Beni Mellal",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "3733",
+   "service": "Anatomie Pathologique",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000264",
+   "adresse": "Beni Mellal",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-11-10",
+   "designation": "Preparateur d'echantillons de tissus",
+   "fin": "2026-11-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "6748",
+   "kind": "PREVENTIF",
+   "marche": "10/2025",
+   "marque": "LEICA",
+   "modele": "TP 1020",
+   "organisme": "CHR Beni Mellal",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "5759/11,2013",
+   "service": "Anatomie Pathologique",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000265",
+   "adresse": "Beni Mellal",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-11-11",
+   "designation": "Station d'enrobage Complete",
+   "fin": "2026-11-11",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "6755/1 / 6755/2 / 6756",
+   "kind": "PREVENTIF",
+   "marche": "10/2025",
+   "marque": "MEDITE",
+   "modele": "TES VALIDA",
+   "organisme": "CHR Beni Mellal",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "9100990114 / 9300890114 9200990114",
+   "service": "Anatomie Pathologique",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000266",
+   "adresse": "Al Hoceïma",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Automate pour autibiogrammes et identification",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "CHPH/BIOM/1308",
+   "kind": "PREVENTIF",
+   "marche": "6/2025/DSAH",
+   "marque": "BD",
+   "modele": "PHEONIX M50 MODULAIRE/REF:44326",
+   "organisme": "CHP Mohammed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "PF3448",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000267",
+   "adresse": "Al Hoceïma",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Armoire médicotechnique ventile vitre pour archivage des pièces opératoires",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "CHPH/BIOM/1310",
+   "kind": "PREVENTIF",
+   "marche": "6/2025/DSAH",
+   "marque": "ANATHOMIC SOLUTIONS",
+   "modele": "AV-017",
+   "organisme": "CHP Mohammed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "21011",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000268",
+   "adresse": "Al Hoceïma",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Armoire médicotechnique ventile vitre pour archivage des pièces opératoires",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "CHPH/BIOM/1311",
+   "kind": "PREVENTIF",
+   "marche": "6/2025/DSAH",
+   "marque": "ANATHOMIC SOLUTIONS",
+   "modele": "AV-017",
+   "organisme": "CHP Mohammed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "21012",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000269",
+   "adresse": "Al Hoceïma",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Densimetre /Turbidimetre Mcfarland",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "CHPH/BIOM/1306",
+   "kind": "PREVENTIF",
+   "marche": "6/2025/DSAH",
+   "marque": "BD",
+   "modele": "PHOENIX SPEC NEPHELOMETER",
+   "organisme": "CHP Mohammed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "6444",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000270",
+   "adresse": "Al Hoceïma",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-10",
+   "designation": "Hystocryotome pour coupes en congélation",
+   "fin": "2026-12-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "CHP/MED5/BIOM/ LAB/076",
+   "kind": "PREVENTIF",
+   "marche": "6/2025/DSAH",
+   "marque": "LEICA",
+   "modele": "CM1850UV-1-1",
+   "organisme": "CHP Mohammed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "47140228",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000271",
+   "adresse": "Al Hoceïma",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-10",
+   "designation": "Microscope binoculaire en fond claire",
+   "fin": "2026-12-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "CHP/MED5/BIOM/LAB/067",
+   "kind": "PREVENTIF",
+   "marche": "6/2025/DSAH",
+   "marque": "LEICA",
+   "modele": "DM 2500",
+   "organisme": "CHP Mohammed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "291640-012008",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000272",
+   "adresse": "Al Hoceïma",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-10",
+   "designation": "Microscope pour la lumière transmise avec polarisation et camera",
+   "fin": "2026-12-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "CHPH/BIOM/1313",
+   "kind": "PREVENTIF",
+   "marche": "6/2025/DSAH",
+   "marque": "LEICA",
+   "modele": "DM2500",
+   "organisme": "CHP Mohammed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "510046",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000273",
+   "adresse": "Al Hoceïma",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-10",
+   "designation": "Microtome rotatif semi-automatique",
+   "fin": "2026-12-10",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "CHP/MED5/BIOM/ LAB/065",
+   "kind": "PREVENTIF",
+   "marche": "6/2025/DSAH",
+   "marque": "LEICA",
+   "modele": "RM2245",
+   "organisme": "CHP Mohammed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "50138178",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000274",
+   "adresse": "Al Hoceïma",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-11",
+   "designation": "Microtome a rotation semi automatique",
+   "fin": "2026-12-11",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "CHPH/BIOM/1307",
+   "kind": "PREVENTIF",
+   "marche": "6/2025/DSAH",
+   "marque": "LEICA",
+   "modele": "RM2245",
+   "organisme": "CHP Mohammed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "12813",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000275",
+   "adresse": "Al Hoceïma",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-11",
+   "designation": "Automate d'inclusion en paraffine",
+   "fin": "2026-12-11",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "CHP/MED5/BIOM/ LAB/073",
+   "kind": "PREVENTIF",
+   "marche": "6/2025/DSAH",
+   "marque": "LEICA",
+   "modele": "TP 1020",
+   "organisme": "CHP Mohammed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "42230537",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000276",
+   "adresse": "Al Hoceïma",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-11",
+   "designation": "Table de macroscopie avec systeme d'extration",
+   "fin": "2026-12-11",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "CHPH/BIOM/1309",
+   "kind": "PREVENTIF",
+   "marche": "6/2025/DSAH",
+   "marque": "ANATHOMIC SOLUTIONS",
+   "modele": "ET-107-1",
+   "organisme": "CHP Mohammed VI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "22105",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000277",
+   "adresse": "DRIOUCH",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Analyseur de Biochimie et de Turbidimetrie",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "1418",
+   "kind": "PREVENTIF",
+   "marche": "03/2026",
+   "marque": "BIOSYSTEMS",
+   "modele": "A15",
+   "organisme": "CHP DRIOUCH",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "831054657",
+   "service": "LABORATOIRE",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000278",
+   "adresse": "DRIOUCH",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Analyseur de Biochimie et de Turbidimetrie",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "1419",
+   "kind": "PREVENTIF",
+   "marche": "03/2026",
+   "marque": "BIOSYSTEMS",
+   "modele": "A15C",
+   "organisme": "CHP DRIOUCH",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "8310500189",
+   "service": "LABORATOIRE",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000279",
+   "adresse": "DRIOUCH",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Automate d'Hemostase",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "1159/1",
+   "kind": "PREVENTIF",
+   "marche": "03/2026",
+   "marque": "URIT",
+   "modele": "URIT-610",
+   "organisme": "CHP DRIOUCH",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "61005674",
+   "service": "LABORATOIRE",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000280",
+   "adresse": "DRIOUCH",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Centrifigeuse",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "1160/1",
+   "kind": "PREVENTIF",
+   "marche": "03/2026",
+   "marque": "HETTICH",
+   "modele": "1206",
+   "organisme": "CHP DRIOUCH",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "10706 N°",
+   "service": "LABORATOIRE",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000281",
+   "adresse": "DRIOUCH",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Distillateur d'Eau",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "1304/04",
+   "kind": "PREVENTIF",
+   "marche": "03/2026",
+   "marque": "DIAHAN LABTECH",
+   "modele": "LWD-3004",
+   "organisme": "CHP DRIOUCH",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "BPXOQ0403090",
+   "service": "LABORATOIRE",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000283",
+   "adresse": "CASABLANCA",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-14",
+   "designation": "Systeme de Cryochirurgie pour la chirurgie",
+   "fin": "2026-12-14",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "201902005",
+   "kind": "PREVENTIF",
+   "marche": "DEP042/2025",
+   "marque": "OPTIKON",
+   "modele": "CRYO-LINE",
+   "organisme": "HOPITAL UNIVERSITAIRE 20 AOUT",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "118 BG",
+   "service": "OPHTALMOLOGIE",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000284",
+   "adresse": "CASABLANCA",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-14",
+   "designation": "Systeme de Cryochirurgie pour la chirurgie",
+   "fin": "2026-12-14",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "201904894",
+   "kind": "PREVENTIF",
+   "marche": "DEP042/2025",
+   "marque": "OPTIKON",
+   "modele": "CRYO-LINE",
+   "organisme": "HOPITAL UNIVERSITAIRE 20 AOUT",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "445 BH",
+   "service": "OPHTALMOLOGIE PÉDIATRIQUE",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000285",
+   "adresse": "CASABLANCA",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-14",
+   "designation": "Systeme de Cryochirurgie pour la chirurgie",
+   "fin": "2026-12-14",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "201904895",
+   "kind": "PREVENTIF",
+   "marche": "DEP042/2025",
+   "marque": "OPTIKON",
+   "modele": "CRYO-LINE",
+   "organisme": "HOPITAL UNIVERSITAIRE 20 AOUT",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "628 BH",
+   "service": "OPHTALMOLOGIE",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000286",
+   "adresse": "CASABLANCA",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-15",
+   "designation": "Systeme de Cryochirurgie pour la chirurgie",
+   "fin": "2026-12-15",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "201902005",
+   "kind": "PREVENTIF",
+   "marche": "DEP042/2025",
+   "marque": "OPTIKON",
+   "modele": "CRYO-LINE",
+   "organisme": "HOPITAL UNIVERSITAIRE 20 AOUT",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "118 BG",
+   "service": "OPHTALMOLOGIE",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000287",
+   "adresse": "CASABLANCA",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-15",
+   "designation": "Systeme de Cryochirurgie pour la chirurgie",
+   "fin": "2026-12-15",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "201904894",
+   "kind": "PREVENTIF",
+   "marche": "DEP042/2025",
+   "marque": "OPTIKON",
+   "modele": "CRYO-LINE",
+   "organisme": "HOPITAL UNIVERSITAIRE 20 AOUT",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "445 BH",
+   "service": "OPHTALMOLOGIE PÉDIATRIQUE",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000290",
+   "adresse": "Nador",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Automate de Genexpert X-VI",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "4825",
+   "kind": "PREVENTIF",
+   "marche": "27/2025",
+   "marque": "CEIPHEID",
+   "modele": "GX-XVI",
+   "organisme": "HOPITAL HASSANI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "110016346",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000291",
+   "adresse": "Nador",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Automate d'analyseur de CD 4",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "3979",
+   "kind": "PREVENTIF",
+   "marche": "27/2025",
+   "marque": "FAC SP RESTO",
+   "modele": "FAC SP RESTO",
+   "organisme": "HOPITAL HASSANI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "R7060288",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000292",
+   "adresse": "Nador",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-09",
+   "designation": "Automate d'hematologie",
+   "fin": "2026-12-09",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "3865",
+   "kind": "PREVENTIF",
+   "marche": "27/2025",
+   "marque": "SYSMEX",
+   "modele": "SX-500I",
+   "organisme": "HOPITAL HASSANI",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "15000/CZC4451CNM",
+   "service": "Laboratoire",
+   "tech": "KADIM Zakaria"
+  },
+  {
+   "id": "0000293",
+   "adresse": "CASABLANCA",
+   "bc": "",
+   "dateAppel": "",
+   "debut": "2026-12-16",
+   "designation": "Systeme de Cryochirurgie pour la chirurgie",
+   "fin": "2026-12-16",
+   "flags": [
+    "SC",
+    "TT"
+   ],
+   "hDebut": "",
+   "hFin": "",
+   "inv": "201904894",
+   "kind": "CURATIF",
+   "marche": "DEP042/2025",
+   "marque": "OPTIKON",
+   "modele": "CRYO-LINE",
+   "organisme": "HOPITAL UNIVERSITAIRE 20 AOUT",
+   "panne": "Maintenance Preventive",
+   "pieces": [],
+   "resolution": "Voir Check-list :",
+   "responsable": "",
+   "serie": "445 BH",
+   "service": "OPHTALMOLOGIE",
+   "tech": "KADIM Zakaria"
+  }
+ ],
+ "plannings": [
+  {
+   "id": "03-2026",
+   "adresse": "DRIOUCH",
+   "devices": [
+    {
+     "designation": "Analyseur de Biochimie et de Turbidimetrie",
+     "inv": "1418",
+     "marque": "BIOSYSTEMS",
+     "modele": "A15",
+     "serie": "831054657",
+     "service": "LABORATOIRE"
+    },
+    {
+     "designation": "Analyseur de Biochimie et de Turbidimetrie",
+     "inv": "1419",
+     "marque": "BIOSYSTEMS",
+     "modele": "A15C",
+     "serie": "8310500189",
+     "service": "LABORATOIRE"
+    },
+    {
+     "designation": "Automate d'Hemostase",
+     "inv": "1159/1",
+     "marque": "URIT",
+     "modele": "URIT-610",
+     "serie": "61005674",
+     "service": "LABORATOIRE"
+    },
+    {
+     "designation": "Centrifigeuse",
+     "inv": "1160/1",
+     "marque": "HETTICH",
+     "modele": "1206",
+     "serie": "10706 N°",
+     "service": "LABORATOIRE"
+    },
+    {
+     "designation": "Distillateur d'Eau",
+     "inv": "1304/04",
+     "marque": "DIAHAN LABTECH",
+     "modele": "LWD-3004",
+     "serie": "BPXOQ0403090",
+     "service": "LABORATOIRE"
+    }
+   ],
+   "marche": "03/2026",
+   "organisme": "CHP DRIOUCH",
+   "visits": [
+    {
+     "au": "2026-12-11",
+     "du": "2026-12-07",
+     "fait": false,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "05-2025",
+   "adresse": "BERKANE",
+   "devices": [
+    {
+     "designation": "AUTOMATE D'HEMATOLOGIE",
+     "inv": "12681/19",
+     "marque": "DIATRON",
+     "modele": "ABACUS 380",
+     "serie": "642109",
+     "service": ""
+    }
+   ],
+   "marche": "05/2025",
+   "organisme": "CHP BERKANE",
+   "visits": []
+  },
+  {
+   "id": "07-2025",
+   "adresse": "BERKANE",
+   "devices": [
+    {
+     "designation": "AUTOMATE DE BIOCHIMIE",
+     "inv": "389/16",
+     "marque": "BIOTECHNICA",
+     "modele": "BT 4500",
+     "serie": "70163362",
+     "service": ""
+    }
+   ],
+   "marche": "07/2025",
+   "organisme": "CHP BERKANE",
+   "visits": []
+  },
+  {
+   "id": "10-2025",
+   "adresse": "BENI MELLAL",
+   "devices": [
+    {
+     "designation": "PREPARATEUR D'ECHANTILLONS DE TISSUS",
+     "inv": "6748",
+     "marque": "LEICA",
+     "modele": "TP 1020",
+     "serie": "5759/11,2013",
+     "service": ""
+    },
+    {
+     "designation": "APPAREIL DE COLORATION",
+     "inv": "6751",
+     "marque": "LEICA",
+     "modele": "",
+     "serie": "3733",
+     "service": ""
+    },
+    {
+     "designation": "HOTTE A FILTRATION MOLECULAIRE",
+     "inv": "6752",
+     "marque": "CHEMFAST",
+     "modele": "",
+     "serie": "409",
+     "service": ""
+    },
+    {
+     "designation": "TABLE DE MACROSCOPIE",
+     "inv": "7613",
+     "marque": "BIO OPTICA",
+     "modele": "",
+     "serie": "501620152",
+     "service": ""
+    },
+    {
+     "designation": "STATION D'ENROBAGE COMPLETE",
+     "inv": "6755/1 / 6755/2 / 6756",
+     "marque": "MEDITE",
+     "modele": "TES VALIDA",
+     "serie": "9100990114 / 9300890114 9200990114",
+     "service": ""
+    }
+   ],
+   "marche": "10/2025",
+   "organisme": "CHR BENI MELLAL",
+   "visits": [
+    {
+     "au": "2026-02-13",
+     "du": "2026-02-09",
+     "fait": true
+    },
+    {
+     "au": "2026-05-08",
+     "du": "2026-05-04",
+     "fait": true
+    },
+    {
+     "au": "2026-08-07",
+     "du": "2026-08-03",
+     "fait": true
+    },
+    {
+     "au": "2026-11-13",
+     "du": "2026-11-09",
+     "fait": false
+    }
+   ]
+  },
+  {
+   "id": "12-2025",
+   "adresse": "KASBA TADLA",
+   "devices": [
+    {
+     "designation": "AUTOMATE DE BIOCHIMIE",
+     "inv": "4129/13",
+     "marque": "MINDRAY",
+     "modele": "BS200E",
+     "serie": "WN13102033",
+     "service": ""
+    }
+   ],
+   "marche": "12/2025",
+   "organisme": "HOPITAL DE PROXIMITE MY ISMAIL",
+   "visits": [
+    {
+     "au": "2026-02-13",
+     "du": "2026-02-09",
+     "fait": false
+    },
+    {
+     "au": "2026-05-08",
+     "du": "2026-05-04",
+     "fait": false
+    },
+    {
+     "au": "2026-08-07",
+     "du": "2026-08-03",
+     "fait": true
+    },
+    {
+     "au": "2026-11-13",
+     "du": "2026-11-09",
+     "fait": false
+    }
+   ]
+  },
+  {
+   "id": "23-2025",
+   "adresse": "NADOR",
+   "devices": [
+    {
+     "designation": "SPECTROPHOTOMETRIE",
+     "inv": "4528",
+     "marque": "LINEAR",
+     "modele": "TEMIS",
+     "serie": "491903044",
+     "service": ""
+    },
+    {
+     "designation": "COAGULOMETRE",
+     "inv": "4530",
+     "marque": "LINEAR",
+     "modele": "ARES",
+     "serie": "4822010051EA",
+     "service": ""
+    }
+   ],
+   "marche": "23/2025",
+   "organisme": "CHP ZAIO",
+   "visits": [
+    {
+     "au": "2026-02-27",
+     "du": "2026-02-23",
+     "fait": true
+    },
+    {
+     "au": "2026-05-22",
+     "du": "2026-05-18",
+     "fait": true
+    },
+    {
+     "au": "2026-09-11",
+     "du": "2026-09-07",
+     "fait": true
+    },
+    {
+     "au": "2026-12-11",
+     "du": "2026-12-07",
+     "fait": false
+    }
+   ]
+  },
+  {
+   "id": "23-25-27-2025",
+   "adresse": "NADOR",
+   "devices": [
+    {
+     "designation": "AUTOMATES D'HÉMATOLOGIE",
+     "inv": "3865",
+     "marque": "SYSMEX",
+     "modele": "XS-500i",
+     "serie": "150008/CZC 4451CNM",
+     "service": ""
+    },
+    {
+     "designation": "AUTOMATES D'HÉMATOLOGIE",
+     "inv": "3953",
+     "marque": "HORIBA",
+     "modele": "PENTRA XLR",
+     "serie": "708XLR7970",
+     "service": ""
+    },
+    {
+     "designation": "AUTOMATES D'ANALYSEUR de CD 4",
+     "inv": "3979",
+     "marque": "FAC SP RESTO",
+     "modele": "FAC SP RESTO",
+     "serie": "R7060288",
+     "service": ""
+    },
+    {
+     "designation": "AUTOMATES De GENEXPERT X-VI",
+     "inv": "4825",
+     "marque": "CEIPHEID",
+     "modele": "GX-XVI",
+     "serie": "110016346",
+     "service": ""
+    }
+   ],
+   "marche": "27/2025",
+   "organisme": "CHP HASSANI",
+   "visits": [
+    {
+     "au": "2026-02-27",
+     "du": "2026-02-23",
+     "fait": true
+    },
+    {
+     "au": "2026-05-22",
+     "du": "2026-05-18",
+     "fait": true
+    },
+    {
+     "au": "2026-09-11",
+     "du": "2026-09-07",
+     "fait": true
+    },
+    {
+     "au": "2026-12-11",
+     "du": "2026-12-07",
+     "fait": false
+    }
+   ]
+  },
+  {
+   "id": "25-2025",
+   "adresse": "NADOR",
+   "devices": [
+    {
+     "designation": "AUTOMATES D'HÉMATOLOGIE",
+     "inv": "357",
+     "marque": "ERBA",
+     "modele": "ELITE 3",
+     "serie": "961923",
+     "service": ""
+    },
+    {
+     "designation": "AUTOMATE DE SPECTROPHOTOMÈTRES",
+     "inv": "356",
+     "marque": "ERBA",
+     "modele": "LYTE PLUS",
+     "serie": "111191",
+     "service": ""
+    }
+   ],
+   "marche": "25/2025",
+   "organisme": "CHP MOHAMED VI",
+   "visits": [
+    {
+     "au": "2026-02-27",
+     "du": "2026-02-23",
+     "fait": true
+    },
+    {
+     "au": "2026-05-22",
+     "du": "2026-05-18",
+     "fait": true
+    },
+    {
+     "au": "2026-09-11",
+     "du": "2026-09-07",
+     "fait": true
+    },
+    {
+     "au": "2026-12-11",
+     "du": "2026-12-07",
+     "fait": false
+    }
+   ]
+  },
+  {
+   "id": "6-2025-DSAH",
+   "adresse": "AL HOCEIMA",
+   "devices": [
+    {
+     "designation": "Densimetre / turbidimetre McFarland",
+     "inv": "CHPH/BIOM/1306",
+     "marque": "BD",
+     "modele": "PHOENIX SPEC NEPHELOMETER",
+     "serie": "6444",
+     "service": ""
+    },
+    {
+     "designation": "Microtome a rotation semi automatique",
+     "inv": "CHPH/BIOM/1307",
+     "marque": "LEICA",
+     "modele": "RM2245",
+     "serie": "12813",
+     "service": ""
+    },
+    {
+     "designation": "Automate pour antibiogrammes et identification",
+     "inv": "CHPH/BIOM/1308",
+     "marque": "BD",
+     "modele": "PHOENIX M 50 MODULAIRE/REF:44326",
+     "serie": "PF3448",
+     "service": ""
+    },
+    {
+     "designation": "Table de macroscopie avec systeme d'extraction",
+     "inv": "CHPH/BIOM/1309",
+     "marque": "ANATHOMIC SOLUTIONS",
+     "modele": "ET-107-1",
+     "serie": "22105",
+     "service": ""
+    },
+    {
+     "designation": "Armoire medicotechnique ventilee vitree pour archivage des pieces operatoires",
+     "inv": "CHPH/BIOM/1310",
+     "marque": "ANATHOMIC SOLUTIONS",
+     "modele": "AV-017",
+     "serie": "21011",
+     "service": ""
+    },
+    {
+     "designation": "Armoire medicotechnique ventilee vitree pour archivage des pieces operatoires",
+     "inv": "CHPH/BIOM/1311",
+     "marque": "ANATHOMIC SOLUTIONS",
+     "modele": "AV-017",
+     "serie": "21012",
+     "service": ""
+    },
+    {
+     "designation": "Microscope pour la lumiere transmise avec polarisation et camera",
+     "inv": "CHPH/BIOM/1313",
+     "marque": "LEICA",
+     "modele": "DM2500",
+     "serie": "510046",
+     "service": ""
+    },
+    {
+     "designation": "Automate d'inclusion en paraffine",
+     "inv": "CHP/MED5/BIOM/LAB/073",
+     "marque": "LEICA",
+     "modele": "TP 1020",
+     "serie": "42230537",
+     "service": ""
+    },
+    {
+     "designation": "Hystocryotome pour coupes en congelation",
+     "inv": "CHP/MED5/BIOM/LAB/076",
+     "marque": "LEICA",
+     "modele": "CM1850UV-1-1",
+     "serie": "47140228",
+     "service": ""
+    },
+    {
+     "designation": "Microtome rotatif semi-automatique",
+     "inv": "CHP/MED5/BIOM/LAB/065",
+     "marque": "LEICA",
+     "modele": "RM2245",
+     "serie": "50138178",
+     "service": ""
+    },
+    {
+     "designation": "Microscope binoculaire en fond claire",
+     "inv": "CHP/MED5/BIOM/LAB/067",
+     "marque": "LEICA",
+     "modele": "DM 2500",
+     "serie": "291640-012008",
+     "service": ""
+    }
+   ],
+   "marche": "6/2025/DSAH",
+   "organisme": "CHP MOHAMMED VI",
+   "visits": [
+    {
+     "au": "2026-02-27",
+     "du": "2026-02-23",
+     "fait": true
+    },
+    {
+     "au": "2026-05-22",
+     "du": "2026-05-18",
+     "fait": true
+    },
+    {
+     "au": "2026-09-11",
+     "du": "2026-09-07",
+     "fait": true
+    },
+    {
+     "au": "2026-12-11",
+     "du": "2026-12-07",
+     "fait": true
+    }
+   ]
+  },
+  {
+   "id": "DEP002-2025",
+   "adresse": "CASABLANCA",
+   "devices": [
+    {
+     "designation": "BALANCE A ORGANES SUSPENDUE AVEC AFFICHAGE DECALE PERMETTANT JUSQU'À 5 KG AVEC UNE PRECISION DE 1 GRAMMES",
+     "inv": "201800211",
+     "marque": "ADAM",
+     "modele": "LBK 6",
+     "serie": "AE 80210902",
+     "service": ""
+    }
+   ],
+   "marche": "DEP002/2025",
+   "organisme": "CHU IBN ROCHD",
+   "visits": [
+    {
+     "au": "2026-03-24",
+     "du": "2026-03-10",
+     "fait": true
+    },
+    {
+     "au": "2026-06-15",
+     "du": "2026-06-01",
+     "fait": true
+    },
+    {
+     "au": "2026-09-24",
+     "du": "2026-09-10",
+     "fait": true
+    },
+    {
+     "au": "2026-12-19",
+     "du": "2026-12-08",
+     "fait": false
+    }
+   ]
+  },
+  {
+   "id": "DEP042-2025",
+   "adresse": "CASABLANCA",
+   "devices": [
+    {
+     "designation": "Systeme de Cryochirurgie pour la chirurgie",
+     "inv": "201904894",
+     "marque": "OPTIKON",
+     "modele": "CRYO-LINE",
+     "serie": "445 BH",
+     "service": "OPHTALMOLOGIE PÉDIATRIQUE"
+    },
+    {
+     "designation": "Systeme de Cryochirurgie pour la chirurgie",
+     "inv": "201904895",
+     "marque": "OPTIKON",
+     "modele": "CRYO-LINE",
+     "serie": "628 BH",
+     "service": "OPHTALMOLOGIE"
+    },
+    {
+     "designation": "Systeme de Cryochirurgie pour la chirurgie",
+     "inv": "201902005",
+     "marque": "OPTIKON",
+     "modele": "CRYO-LINE",
+     "serie": "118 BG",
+     "service": "OPHTALMOLOGIE"
+    }
+   ],
+   "marche": "DEP042/2025",
+   "organisme": "HOPITAL UNIVERSITAIRE 20 AOUT",
+   "visits": [
+    {
+     "au": "2026-03-24",
+     "du": "2026-03-10",
+     "fait": true
+    },
+    {
+     "au": "2026-06-15",
+     "du": "2026-06-01",
+     "fait": true
+    },
+    {
+     "au": "2026-09-24",
+     "du": "2026-09-10",
+     "fait": true
+    },
+    {
+     "au": "2026-12-19",
+     "du": "2026-12-08",
+     "fait": true
+    }
+   ]
+  }
+ ]
+}
