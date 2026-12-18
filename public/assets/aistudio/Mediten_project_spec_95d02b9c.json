@@ -1,0 +1,91 @@
+{
+  "project_name": "Mediten SAV",
+  "source_archive": "Mediten_update_v3.zip",
+  "source_type": "Partial Android native source update written in Kotlin with Jetpack Compose and Material 3",
+  "important_limitation": "The supplied ZIP is an update/overlay, not a complete buildable Android project. It contains selected Kotlin UI/ViewModel/PDF files and image resources, but omits Gradle files, AndroidManifest.xml, database/domain models, repository/DAO implementations, theme files, utility files, and other dependencies referenced by the included code. Do not claim the source is complete or that the app can be built from this ZIP alone.",
+  "package_namespace": "com.example",
+  "platform": "Android",
+  "language": "Kotlin",
+  "ui_framework": "Jetpack Compose",
+  "design_system": "Material 3",
+  "app_purpose": "Manage after-sales service (S.A.V.) intervention reports and preventive maintenance planning for Mediten.",
+  "main_navigation": [
+    "Planning",
+    "Bons",
+    "Réglages"
+  ],
+  "features_from_included_source": {
+    "intervention_reports": [
+      "Create new S.A.V. intervention reports and edit existing reports.",
+      "Support intervention types including SC, TT, TE, preventive maintenance, automate failure, and automate discharge as represented in the source UI.",
+      "Capture client/organization, service, responsible person, address/city, call/entry date, market number, purchase order number, equipment details, status/options, start/end dates and times, fault description, resolution, replacement parts, and S.A.V. technician.",
+      "Allow multiple equipment entries and multiple reports to be created from a form; replacement parts are capped at 12 in the UI.",
+      "Support serial-number suggestions/autocomplete based on existing equipment data.",
+      "List, search, filter, duplicate, delete, share, and export reports; support multi-selection and multi-report PDF export."
+    ],
+    "preventive_planning": [
+      "Create, edit, search, and delete maintenance-market/planning records.",
+      "Store organization, market, equipment, and preventive visit information.",
+      "Mark preventive visits as completed and show computed visit/report progress.",
+      "Generate one or multiple intervention reports from the equipment in a planning record."
+    ],
+    "pdf_and_files": [
+      "Generate a single intervention-report PDF or a combined PDF for multiple reports.",
+      "Preview PDF pages, save PDFs to Downloads/Mediten SAV on supported Android versions, and share PDFs.",
+      "Use Android's Storage Access Framework where direct saving is not supported."
+    ],
+    "backup_and_settings": [
+      "Export and import JSON backup data for reports and planning records, with an import preview and explicit confirmation.",
+      "Configure the next report number and default technician."
+    ],
+    "visual_assets": [
+      "Mediten logo and launcher icon resources are included in the ZIP.",
+      "French-language interface labels and French PDF report labels are present in the supplied source."
+    ]
+  },
+  "included_files": [
+    "app/src/main/java/com/example/MainActivity.kt",
+    "app/src/main/java/com/example/ui/MeditenViewModel.kt",
+    "app/src/main/java/com/example/ui/components/CommonComponents.kt",
+    "app/src/main/java/com/example/ui/screens/BonsScreen.kt",
+    "app/src/main/java/com/example/ui/screens/BonFormScreen.kt",
+    "app/src/main/java/com/example/ui/screens/PlanningScreen.kt",
+    "app/src/main/java/com/example/pdf/PdfStorageHelper.kt",
+    "app/src/main/java/com/example/pdf/MeditenPdfGenerator.kt",
+    "app/src/main/res/ (logo and launcher icon assets)",
+    "LISEZMOI.txt"
+  ],
+  "referenced_but_not_included_dependencies": [
+    "com.example.data.local.MeditenDatabase",
+    "com.example.data.repository.MeditenRepository",
+    "com.example.domain.DomainLogic",
+    "com.example.domain.model.* (Bon, Planning, PlanningDevice, PieceItem, enums, import/export models, status models, etc.)",
+    "com.example.ui.theme.*",
+    "com.example.util.DateUtils",
+    "Android Gradle build files and dependency versions",
+    "AndroidManifest.xml and FileProvider configuration"
+  ],
+  "instructions_for_ai_studio": {
+    "role": "Act as a senior Android engineer and product-minded UI/UX designer.",
+    "goal": "Help continue and improve the existing Mediten SAV Android application while preserving its existing business logic, French terminology, data model, PDF layout, report numbering, and workflows.",
+    "source_of_truth": "Treat uploaded Kotlin files and assets as the primary source of truth. Do not invent missing business rules. If a referenced class or behavior is absent, identify the gap and ask for the missing source or clearly label any proposed implementation.",
+    "workflow": [
+      "First inspect every supplied source file and summarize the existing architecture, screens, data flow, and dependencies.",
+      "Identify which files are only update overlays and list the missing files needed for a complete Android Studio project.",
+      "Before changing code, explain the proposed changes and which files will be affected.",
+      "When implementing, return complete file contents with exact project paths, not isolated snippets, unless specifically requested.",
+      "Keep Kotlin + Jetpack Compose + Material 3 for the native Android implementation unless the user explicitly requests a platform migration.",
+      "Preserve existing report numbering, import/export compatibility, PDF content/layout, storage behavior, and existing test tags unless a change is requested.",
+      "Do not replace native Android APIs with web-only mockups. Do not silently convert the app into a website or a generic dashboard."
+    ],
+    "quality_requirements": [
+      "Compile-safe Kotlin with correct imports and lifecycle-aware state collection.",
+      "Consistent Material 3 UI, responsive layouts, accessible labels, and clear empty/loading/error states.",
+      "Safe persistence and backup/restore behavior; never silently discard user data.",
+      "Validate dates, required fields, report numbering, and equipment/parts inputs.",
+      "Handle PDF save/share permissions and Android-version differences correctly.",
+      "Clearly distinguish verified existing behavior from newly proposed behavior."
+    ],
+    "first_response": "Do not start rewriting the app immediately. First report what is present, what is missing, and ask the user what change or feature they want next."
+  }
+}
