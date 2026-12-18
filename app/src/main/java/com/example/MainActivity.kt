@@ -6,28 +6,14 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.EventNote
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.EventNote
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,38 +23,25 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.domain.model.BonKind
-import com.example.domain.model.Planning
 import com.example.domain.model.PlanningDevice
 import com.example.pdf.PdfStorageHelper
 import com.example.ui.MeditenViewModel
 import com.example.ui.PdfPreviewState
+import com.example.ui.components.MeditenWebHeader
 import com.example.ui.components.PdfPreviewDialog
+import com.example.ui.components.WebTab
 import com.example.ui.screens.BonFormScreen
 import com.example.ui.screens.BonFormSeed
 import com.example.ui.screens.BonsScreen
-import com.example.ui.screens.PlanningFormScreen
 import com.example.ui.screens.PlanningScreen
-import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.MeditenSavTheme
 import com.example.util.DateUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-private enum class MainTab(val label: String) {
-    PLANNING("Planning"),
-    BONS("Bons"),
-    REGLAGES("Réglages")
-}
-
-private sealed interface SubScreen {
-    data class BonEditor(val seed: BonFormSeed) : SubScreen
-    data class PlanningEditor(val existing: Planning?) : SubScreen
-}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -90,17 +63,19 @@ fun MeditenSavApp(viewModel: MeditenViewModel = viewModel()) {
 
     val bons by viewModel.bons.collectAsStateWithLifecycle()
     val plannings by viewModel.plannings.collectAsStateWithLifecycle()
-    val counter by viewModel.counter.collectAsStateWithLifecycle()
+    val lastUsedTech by viewModel.lastUsedTech.collectAsStateWithLifecycle()
     val nextBonNumber by viewModel.nextBonNumber.collectAsStateWithLifecycle()
     val highestBonNumber by viewModel.highestExistingBonNumber.collectAsStateWithLifecycle()
     val serialIndex by viewModel.serialIndex.collectAsStateWithLifecycle()
     val visitStatuses by viewModel.visitStatusesByPlanning.collectAsStateWithLifecycle()
+    val templates by viewModel.templates.collectAsStateWithLifecycle()
+    val previousGroups by viewModel.previousInterventionGroups.collectAsStateWithLifecycle()
     val snackbarMessage by viewModel.snackbarMessage.collectAsStateWithLifecycle()
     val pdfPreview by viewModel.pdfPreview.collectAsStateWithLifecycle()
     val importPreview by viewModel.importPreview.collectAsStateWithLifecycle()
 
-    var currentTab by remember { mutableStateOf(MainTab.PLANNING) }
-    var activeSubScreen by remember { mutableStateOf<SubScreen?>(null) }
+    var currentTab by remember { mutableStateOf(WebTab.PLANNING) }
+    var activeFormSeed by remember { mutableStateOf<BonFormSeed?>(null) }
     var pendingSafPdf by remember { mutableStateOf<PdfPreviewState?>(null) }
 
     LaunchedEffect(snackbarMessage) {
@@ -109,7 +84,7 @@ fun MeditenSavApp(viewModel: MeditenViewModel = viewModel()) {
         viewModel.clearSnackbar()
     }
 
-    val importLauncher = rememberLauncherForActivityResult(
+    val importJsonLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         if (uri != null) {
@@ -128,7 +103,7 @@ fun MeditenSavApp(viewModel: MeditenViewModel = viewModel()) {
         }
     }
 
-    val exportLauncher = rememberLauncherForActivityResult(
+    val exportJsonLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri ->
         if (uri != null) {
@@ -142,8 +117,29 @@ fun MeditenSavApp(viewModel: MeditenViewModel = viewModel()) {
                     }.isSuccess
                 }
                 viewModel.showMessage(
-                    if (ok) "Sauvegarde exportée avec succès"
-                    else "Erreur lors de l'exportation"
+                    if (ok) "Sauvegarde JSON exportée" else "Erreur lors de l'exportation"
+                )
+            }
+        }
+    }
+
+    val exportCsvLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val csvBytes = withContext(Dispatchers.Default) {
+                    viewModel.buildRegisterCsv()
+                }
+                val ok = withContext(Dispatchers.IO) {
+                    runCatching {
+                        context.contentResolver.openOutputStream(uri)?.use { out ->
+                            out.write(csvBytes)
+                        }
+                    }.isSuccess
+                }
+                viewModel.showMessage(
+                    if (ok) "Registre CSV exporté" else "Erreur lors de l'export CSV"
                 )
             }
         }
@@ -165,148 +161,73 @@ fun MeditenSavApp(viewModel: MeditenViewModel = viewModel()) {
         }
     }
 
-    val currentSub = activeSubScreen
-    if (currentSub != null) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            when (currentSub) {
-                is SubScreen.BonEditor -> {
-                    BonFormScreen(
-                        seed = currentSub.seed,
-                        nextBonNumber = nextBonNumber,
-                        serialIndex = serialIndex,
-                        onSaveNew = { drafts ->
-                            viewModel.saveNewBons(drafts) { saved ->
-                                activeSubScreen = null
-                                currentTab = MainTab.BONS
-                                if (saved.size == 1) {
-                                    viewModel.previewSingleBonPdf(context, saved.first())
-                                } else if (saved.size > 1) {
-                                    viewModel.previewMultiBonsPdf(context, saved)
-                                }
-                            }
-                        },
-                        onUpdateExisting = { updated ->
-                            viewModel.updateBon(updated) {
-                                activeSubScreen = null
-                            }
-                        },
-                        onDeleteExisting = { target ->
-                            viewModel.deleteBon(target.id) {
-                                activeSubScreen = null
-                            }
-                        },
-                        onPreviewPdf = { bon ->
-                            viewModel.previewSingleBonPdf(context, bon)
-                        },
-                        onSharePdf = { bon ->
-                            viewModel.shareBonDirectly(context, bon)
-                        },
-                        onDuplicate = { source ->
-                            activeSubScreen = SubScreen.BonEditor(
-                                BonFormSeed(
-                                    existingBon = null,
-                                    kind = source.kind,
-                                    flags = source.flags,
-                                    organisme = source.organisme,
-                                    service = source.service,
-                                    responsable = source.responsable,
-                                    adresse = source.adresse,
-                                    dateAppel = source.dateAppel,
-                                    marche = source.marche,
-                                    bc = source.bc,
-                                    devices = listOf(
-                                        PlanningDevice(
-                                            designation = source.designation,
-                                            marque = source.marque,
-                                            modele = source.modele,
-                                            serie = source.serie,
-                                            inv = source.inv,
-                                            service = source.service
-                                        )
-                                    ),
-                                    debut = DateUtils.todayIso(),
-                                    fin = DateUtils.todayIso(),
-                                    hDebut = source.hDebut,
-                                    hFin = source.hFin,
-                                    panne = source.panne,
-                                    resolution = source.resolution,
-                                    pieces = source.pieces,
-                                    tech = source.tech.ifBlank { counter.lastTech }
-                                )
-                            )
-                        },
-                        onBack = { activeSubScreen = null }
-                    )
-                }
+    fun openBlankIntervention() {
+        val today = DateUtils.todayIso()
+        activeFormSeed = BonFormSeed(
+            existingBon = null,
+            kind = BonKind.PREVENTIF,
+            flags = listOf("SC", "TT"),
+            debut = today,
+            fin = today,
+            tech = lastUsedTech
+        )
+    }
 
-                is SubScreen.PlanningEditor -> {
-                    PlanningFormScreen(
-                        existingPlanning = currentSub.existing,
-                        onSave = { planning ->
-                            viewModel.upsertPlanning(planning) {
-                                activeSubScreen = null
-                            }
-                        },
-                        onBack = { activeSubScreen = null }
-                    )
-                }
-            }
-        }
-    } else {
-        Scaffold(
-            contentWindowInsets = WindowInsets.safeDrawing,
-            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-            floatingActionButton = {
-                if (currentTab != MainTab.REGLAGES) {
-                    ExtendedFloatingActionButton(
-                        onClick = {
-                            val today = DateUtils.todayIso()
-                            activeSubScreen = SubScreen.BonEditor(
-                                BonFormSeed(
-                                    existingBon = null,
-                                    kind = BonKind.PREVENTIF,
-                                    flags = listOf("SC", "TT"),
-                                    debut = today,
-                                    fin = today,
-                                    tech = counter.lastTech
-                                )
-                            )
-                        },
-                        icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
-                        text = { Text("Nouvelle intervention") },
-                        containerColor = MaterialTheme.colorScheme.primary,
-                        contentColor = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.testTag("fab_nouvelle_intervention")
-                    )
-                }
-            },
-            bottomBar = {
-                NavigationBar {
-                    MainTab.entries.forEach { tab ->
-                        val selected = currentTab == tab
-                        val icon = when (tab) {
-                            MainTab.PLANNING -> if (selected) Icons.Rounded.EventNote else Icons.Outlined.EventNote
-                            MainTab.BONS -> if (selected) Icons.Rounded.Description else Icons.Outlined.Description
-                            MainTab.REGLAGES -> if (selected) Icons.Rounded.Settings else Icons.Outlined.Settings
+    Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+            MeditenWebHeader(
+                selectedTab = currentTab,
+                onSelectTab = { tab ->
+                    currentTab = tab
+                    activeFormSeed = null
+                },
+                onNewIntervention = { openBlankIntervention() }
+            )
+
+            val formSeed = activeFormSeed
+            if (formSeed != null) {
+                BonFormScreen(
+                    seed = formSeed,
+                    nextBonNumber = nextBonNumber,
+                    serialIndex = serialIndex,
+                    templates = templates,
+                    previousGroups = previousGroups,
+                    onSaveNew = { drafts, onSaved ->
+                        viewModel.saveNewBons(drafts, onSaved)
+                    },
+                    onUpdateExisting = { updated, onSaved ->
+                        viewModel.updateBon(updated, onSaved)
+                    },
+                    onDeleteExisting = { target ->
+                        viewModel.deleteBon(target.id) {
+                            activeFormSeed = null
+                            currentTab = WebTab.BONS
                         }
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = { currentTab = tab },
-                            icon = { Icon(icon, contentDescription = tab.label) },
-                            label = { Text(tab.label) },
-                            modifier = Modifier.testTag("nav_${tab.name.lowercase()}")
-                        )
-                    }
-                }
-            }
-        ) { innerPadding ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-            ) {
+                    },
+                    onPreviewPdf = { savedList ->
+                        viewModel.previewBonsPdf(context, savedList)
+                    },
+                    onSaveTemplate = { tpl ->
+                        viewModel.saveTemplate(tpl)
+                    },
+                    onDeleteTemplate = { id ->
+                        viewModel.deleteTemplate(id)
+                    },
+                    onBack = {
+                        activeFormSeed = null
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+            } else {
                 when (currentTab) {
-                    MainTab.PLANNING -> {
+                    WebTab.PLANNING -> {
                         PlanningScreen(
                             plannings = plannings,
                             visitStatusesByPlanning = visitStatuses,
@@ -315,137 +236,78 @@ fun MeditenSavApp(viewModel: MeditenViewModel = viewModel()) {
                             },
                             onCreateBonsFromPlanning = { planning ->
                                 val today = DateUtils.todayIso()
-                                activeSubScreen = SubScreen.BonEditor(
-                                    BonFormSeed(
-                                        existingBon = null,
-                                        kind = BonKind.PREVENTIF,
-                                        flags = listOf("SC", "TT"),
-                                        organisme = planning.organisme,
-                                        adresse = planning.adresse,
-                                        marche = planning.marche,
-                                        devices = planning.devices.ifEmpty { listOf(PlanningDevice()) },
-                                        debut = today,
-                                        fin = today,
-                                        panne = "Maintenance Preventive",
-                                        resolution = "Voir Check-list :",
-                                        tech = counter.lastTech
-                                    )
+                                activeFormSeed = BonFormSeed(
+                                    existingBon = null,
+                                    kind = BonKind.PREVENTIF,
+                                    flags = listOf("SC", "TT"),
+                                    organisme = planning.organisme,
+                                    adresse = planning.adresse,
+                                    marche = planning.marche,
+                                    devices = planning.devices.ifEmpty { listOf(PlanningDevice()) },
+                                    debut = today,
+                                    fin = today,
+                                    panne = "Maintenance Preventive",
+                                    resolution = "Voir Check-list :",
+                                    tech = lastUsedTech
                                 )
                             },
-                            onAddPlanning = {
-                                activeSubScreen = SubScreen.PlanningEditor(null)
-                            },
-                            onEditPlanning = { planning ->
-                                activeSubScreen = SubScreen.PlanningEditor(planning)
-                            },
-                            onDeletePlanning = { planning ->
-                                viewModel.deletePlanning(planning.id)
-                            }
+                            modifier = Modifier.weight(1f)
                         )
                     }
 
-                    MainTab.BONS -> {
+                    WebTab.BONS -> {
                         BonsScreen(
                             bons = bons,
-                            onOpenBon = { bon ->
-                                activeSubScreen = SubScreen.BonEditor(
-                                    BonFormSeed(
-                                        existingBon = bon,
-                                        kind = bon.kind,
-                                        flags = bon.flags,
-                                        organisme = bon.organisme,
-                                        service = bon.service,
-                                        responsable = bon.responsable,
-                                        adresse = bon.adresse,
-                                        dateAppel = bon.dateAppel,
-                                        marche = bon.marche,
-                                        bc = bon.bc,
-                                        devices = listOf(
-                                            PlanningDevice(
-                                                designation = bon.designation,
-                                                marque = bon.marque,
-                                                modele = bon.modele,
-                                                serie = bon.serie,
-                                                inv = bon.inv,
-                                                service = bon.service
-                                            )
-                                        ),
-                                        debut = bon.debut,
-                                        fin = bon.fin,
-                                        hDebut = bon.hDebut,
-                                        hFin = bon.hFin,
-                                        panne = bon.panne,
-                                        resolution = bon.resolution,
-                                        pieces = bon.pieces,
-                                        tech = bon.tech
-                                    )
-                                )
-                            },
-                            onPdfBon = { bon ->
-                                viewModel.previewSingleBonPdf(context, bon)
-                            },
-                            onShareBon = { bon ->
-                                viewModel.shareBonDirectly(context, bon)
-                            },
-                            onDuplicateBon = { bon ->
-                                val today = DateUtils.todayIso()
-                                activeSubScreen = SubScreen.BonEditor(
-                                    BonFormSeed(
-                                        existingBon = null,
-                                        kind = bon.kind,
-                                        flags = bon.flags,
-                                        organisme = bon.organisme,
-                                        service = bon.service,
-                                        responsable = bon.responsable,
-                                        adresse = bon.adresse,
-                                        dateAppel = bon.dateAppel,
-                                        marche = bon.marche,
-                                        bc = bon.bc,
-                                        devices = listOf(
-                                            PlanningDevice(
-                                                designation = bon.designation,
-                                                marque = bon.marque,
-                                                modele = bon.modele,
-                                                serie = bon.serie,
-                                                inv = bon.inv,
-                                                service = bon.service
-                                            )
-                                        ),
-                                        debut = today,
-                                        fin = today,
-                                        hDebut = bon.hDebut,
-                                        hFin = bon.hFin,
-                                        panne = bon.panne,
-                                        resolution = bon.resolution,
-                                        pieces = bon.pieces,
-                                        tech = bon.tech.ifBlank { counter.lastTech }
-                                    )
-                                )
-                            },
-                            onExportMultiPdf = { selected ->
-                                viewModel.previewMultiBonsPdf(context, selected)
-                            }
-                        )
-                    }
-
-                    MainTab.REGLAGES -> {
-                        SettingsScreen(
                             nextBonNumber = nextBonNumber,
                             highestExistingBonNumber = highestBonNumber,
-                            defaultTech = counter.lastTech,
-                            totalBonsCount = bons.size,
-                            totalPlanningsCount = plannings.size,
                             importPreview = importPreview,
-                            onSetNextNumber = { next, cb -> viewModel.updateNextNumber(next, cb) },
-                            onSetDefaultTech = { tech -> viewModel.updateDefaultTech(tech) },
-                            onPickImportFile = {
-                                importLauncher.launch(arrayOf("application/json", "text/*", "*/*"))
+                            onOpenBon = { bon ->
+                                activeFormSeed = BonFormSeed(
+                                    existingBon = bon,
+                                    kind = bon.kind,
+                                    flags = bon.flags,
+                                    organisme = bon.organisme,
+                                    service = bon.service,
+                                    responsable = bon.responsable,
+                                    adresse = bon.adresse,
+                                    dateAppel = bon.dateAppel,
+                                    marche = bon.marche,
+                                    bc = bon.bc,
+                                    devices = listOf(
+                                        PlanningDevice(
+                                            designation = bon.designation,
+                                            marque = bon.marque,
+                                            modele = bon.modele,
+                                            serie = bon.serie,
+                                            inv = bon.inv,
+                                            service = bon.service
+                                        )
+                                    ),
+                                    debut = bon.debut,
+                                    fin = bon.fin,
+                                    hDebut = bon.hDebut,
+                                    hFin = bon.hFin,
+                                    panne = bon.panne,
+                                    resolution = bon.resolution,
+                                    pieces = bon.pieces,
+                                    tech = bon.tech
+                                )
                             },
-                            onPickExportFile = {
-                                exportLauncher.launch("mediten-bons-${DateUtils.todayIso()}.json")
+                            onExportCsv = {
+                                exportCsvLauncher.launch("mediten-registre-${DateUtils.todayIso()}.csv")
+                            },
+                            onSetNextNumber = { desired, cb ->
+                                viewModel.updateNextNumber(desired, cb)
+                            },
+                            onPickImportJson = {
+                                importJsonLauncher.launch(arrayOf("application/json", "text/*", "*/*"))
+                            },
+                            onPickExportJson = {
+                                exportJsonLauncher.launch("mediten-bons-${DateUtils.todayIso()}.json")
                             },
                             onConfirmImport = { viewModel.confirmImport() },
-                            onDismissImport = { viewModel.dismissImportPreview() }
+                            onDismissImport = { viewModel.dismissImportPreview() },
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }

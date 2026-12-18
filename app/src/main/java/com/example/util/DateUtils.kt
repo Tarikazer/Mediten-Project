@@ -50,9 +50,9 @@ object DateUtils {
             val sameYear = d1.get(Calendar.YEAR) == d2.get(Calendar.YEAR)
             val s1 = if (sameYear) shortDisplayFormat.format(d1.time) else displayFormat.format(d1.time)
             val s2 = displayFormat.format(d2.time)
-            "$s1 – $s2"
+            "$s1 → $s2"
         } else {
-            listOf(formatDisplay(duIso), formatDisplay(auIso)).filter { it.isNotBlank() }.joinToString(" – ")
+            listOf(formatDisplay(duIso), formatDisplay(auIso)).filter { it.isNotBlank() }.joinToString(" → ")
         }
     }
 

@@ -1,13 +1,14 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Clear
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Share
@@ -62,39 +64,33 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.R
-import com.example.domain.model.BonKind
 import com.example.ui.PdfPreviewState
-import com.example.ui.theme.JetBrainsMono
-import com.example.ui.theme.MeditenBlue
-import com.example.ui.theme.MeditenBlueLight
-import com.example.ui.theme.MeditenOnBlueContainer
-import com.example.ui.theme.MeditenOnRedContainer
-import com.example.ui.theme.MeditenRed
-import com.example.ui.theme.MeditenRedLight
-import com.example.ui.theme.StatusAmber
-import com.example.ui.theme.StatusAmberContainer
-import com.example.ui.theme.StatusAmberContainerDark
-import com.example.ui.theme.StatusAmberDark
-import com.example.ui.theme.StatusBlueContainerDark
-import com.example.ui.theme.StatusBlueDark
+import com.example.ui.theme.IbmPlexMono
 import com.example.util.DateUtils
 import java.util.Locale
 
+enum class WebTab(val label: String) {
+    PLANNING("Planning"),
+    BONS("Bons")
+}
+
 @Composable
-fun MeditenAppHeader(
-    subtitle: String,
-    modifier: Modifier = Modifier,
-    trailingContent: @Composable () -> Unit = {}
+fun MeditenWebHeader(
+    selectedTab: WebTab,
+    onSelectTab: (WebTab) -> Unit,
+    onNewIntervention: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 1.dp,
+        shadowElevation = 0.dp,
         modifier = modifier.fillMaxWidth()
     ) {
-        Column {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -106,93 +102,105 @@ fun MeditenAppHeader(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f)
                 ) {
-                    // Subtle white pill behind logo in dark mode so gray/red logo stays sharp
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(6.dp))
                             .background(Color.White)
-                            .padding(horizontal = 6.dp, vertical = 3.dp)
+                            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(6.dp))
+                            .padding(horizontal = 6.dp, vertical = 4.dp)
                     ) {
                         Image(
                             painter = painterResource(id = R.drawable.logo_mediten),
                             contentDescription = "Logo Mediten",
                             contentScale = ContentScale.Fit,
-                            modifier = Modifier.height(28.dp)
+                            modifier = Modifier.height(26.dp)
                         )
                     }
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = "S.A.V",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            text = "MEDITEN · S.A.V",
+                            fontSize = 11.sp,
+                            letterSpacing = 1.4.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = subtitle,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            text = "Bons d'intervention",
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
-                trailingContent()
+                Spacer(modifier = Modifier.width(8.dp))
+                Button(
+                    onClick = onNewIntervention,
+                    shape = RoundedCornerShape(6.dp),
+                    elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("new_intervention_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Add,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = "Nouvelle intervention",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1
+                    )
+                }
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        }
-    }
-}
 
-@Composable
-fun BonKindBadge(kind: BonKind, modifier: Modifier = Modifier) {
-    val isDark = isSystemInDarkTheme()
-    val (bg, fg) = when (kind) {
-        BonKind.PREVENTIF -> if (isDark) {
-            StatusBlueContainerDark to StatusBlueDark
-        } else {
-            MeditenBlueLight to MeditenOnBlueContainer
-        }
-        BonKind.CURATIF -> if (isDark) {
-            Color(0xFF6B101B) to Color(0xFFFFB3B8)
-        } else {
-            MeditenRedLight to MeditenOnRedContainer
-        }
-        BonKind.DECHARGE -> if (isDark) {
-            StatusAmberContainerDark to StatusAmberDark
-        } else {
-            StatusAmberContainer to Color(0xFF78350F)
-        }
-    }
-
-    val dotColor = when (kind) {
-        BonKind.PREVENTIF -> if (isDark) StatusBlueDark else MeditenBlue
-        BonKind.CURATIF -> if (isDark) Color(0xFFFF5260) else MeditenRed
-        BonKind.DECHARGE -> if (isDark) StatusAmberDark else StatusAmber
-    }
-
-    Surface(
-        color = bg,
-        shape = RoundedCornerShape(8.dp),
-        modifier = modifier
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp)
-        ) {
-            Box(
+            Row(
                 modifier = Modifier
-                    .size(7.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(dotColor)
-            )
-            Text(
-                text = kind.labelFr,
-                style = MaterialTheme.typography.labelMedium,
-                color = fg,
-                fontWeight = FontWeight.SemiBold
-            )
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(24.dp)
+            ) {
+                WebTab.entries.forEach { tab ->
+                    val isSelected = selectedTab == tab
+                    Column(
+                        modifier = Modifier
+                            .clickable { onSelectTab(tab) }
+                            .heightIn(min = 48.dp)
+                            .padding(horizontal = 4.dp)
+                            .testTag("tab_${tab.name.lowercase()}"),
+                        verticalArrangement = Arrangement.Bottom,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = tab.label,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (isSelected) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                            modifier = Modifier.padding(vertical = 10.dp)
+                        )
+                        Box(
+                            modifier = Modifier
+                                .width(64.dp)
+                                .height(2.5.dp)
+                                .background(
+                                    if (isSelected) MaterialTheme.colorScheme.primary
+                                    else Color.Transparent
+                                )
+                        )
+                    }
+                }
+            }
+            HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
         }
     }
 }
@@ -217,6 +225,7 @@ fun DatePickerField(
             label = { Text(label) },
             placeholder = { Text("jj/mm/aaaa") },
             singleLine = true,
+            shape = RoundedCornerShape(6.dp),
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Outlined.CalendarToday,
@@ -237,10 +246,9 @@ fun DatePickerField(
             } else null,
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 56.dp)
+                .heightIn(min = 54.dp)
                 .then(if (testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier)
         )
-        // Transparent click overlay so tapping anywhere opens the picker reliably
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -295,6 +303,7 @@ fun TimePickerField(
             label = { Text(label) },
             placeholder = { Text("HH:mm") },
             singleLine = true,
+            shape = RoundedCornerShape(6.dp),
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Outlined.AccessTime,
@@ -315,7 +324,7 @@ fun TimePickerField(
             } else null,
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 56.dp)
+                .heightIn(min = 54.dp)
         )
         Box(
             modifier = Modifier
@@ -374,9 +383,10 @@ fun PdfPreviewDialog(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(12.dp),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(8.dp),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
             color = MaterialTheme.colorScheme.surface,
-            tonalElevation = 4.dp
+            shadowElevation = 0.dp
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
                 Row(
@@ -395,8 +405,8 @@ fun PdfPreviewDialog(
                         Text(
                             text = "${state.fileName} • ${state.pages.size} page(s)",
                             style = MaterialTheme.typography.bodySmall,
-                            fontFamily = JetBrainsMono,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            fontFamily = IbmPlexMono,
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                     IconButton(
@@ -409,28 +419,23 @@ fun PdfPreviewDialog(
                         )
                     }
                 }
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
 
                 LazyColumn(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .background(MaterialTheme.colorScheme.background)
                         .padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     itemsIndexed(state.pages) { idx, bmp ->
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            shadowElevation = 3.dp,
+                            shape = RoundedCornerShape(6.dp),
+                            shadowElevation = 0.dp,
                             color = Color.White,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .border(
-                                    1.dp,
-                                    MaterialTheme.colorScheme.outlineVariant,
-                                    RoundedCornerShape(8.dp)
-                                )
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                            modifier = Modifier.fillMaxWidth()
                         ) {
                             Image(
                                 bitmap = bmp.asImageBitmap(),
@@ -444,7 +449,7 @@ fun PdfPreviewDialog(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -453,9 +458,10 @@ fun PdfPreviewDialog(
                 ) {
                     OutlinedButton(
                         onClick = onSaveToDownloads,
+                        shape = RoundedCornerShape(6.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .heightIn(min = 52.dp)
+                            .heightIn(min = 50.dp)
                             .testTag("save_pdf_button")
                     ) {
                         Icon(
@@ -468,10 +474,11 @@ fun PdfPreviewDialog(
                     }
                     Button(
                         onClick = onShare,
-                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
+                        shape = RoundedCornerShape(6.dp),
+                        elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .heightIn(min = 52.dp)
+                            .heightIn(min = 50.dp)
                             .testTag("share_pdf_button")
                     ) {
                         Icon(

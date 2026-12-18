@@ -116,4 +116,26 @@ class MeditenLogicTest {
         assertEquals("2026-12-10", DateUtils.addDaysIso("2026-12-17", -7))
         assertEquals("abc123", normalizeSerial(" AbC 123 "))
     }
+
+    @Test
+    fun csvExporter_usesBomAndSemicolons() {
+        val bytes = com.example.data.backup.CsvExporter.buildRegisterCsvBytes(
+            listOf(
+                Bon(
+                    id = "0000294",
+                    kind = BonKind.PREVENTIF,
+                    organisme = "CHP;TEST",
+                    debut = "2026-12-18",
+                    tech = "KADIM Zakaria"
+                )
+            )
+        )
+        assertEquals(0xEF.toByte(), bytes[0])
+        assertEquals(0xBB.toByte(), bytes[1])
+        assertEquals(0xBF.toByte(), bytes[2])
+        val text = String(bytes, 3, bytes.size - 3, Charsets.UTF_8)
+        assertTrue(text.contains("N° Bon;Type;"))
+        assertTrue(text.contains("0000294;Préventif;"))
+        assertTrue(text.contains("\"CHP;TEST\""))
+    }
 }
